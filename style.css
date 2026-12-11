@@ -7,7 +7,7 @@
 
    1 tokens     4 grid, sections     7 photos, captions
    2 base       5 header, nav        8 rows, folds
-   3 type       6 footer, opening    9 small components, home hero
+   3 type       6 opening            9 small components, home hero
    10 utilities 11 tablet and mobile
    ===================================================================== */
 
@@ -51,10 +51,9 @@ body{
   background:var(--paper);color:var(--ink);
   font-family:var(--f-body);font-weight:var(--w-body);font-size:var(--fs-body);line-height:1.65;
   overflow-x:clip;text-wrap:pretty;
-  /* a short page still puts the footer at the bottom of the window */
-  display:flex;flex-direction:column;min-height:100svh;
+    display:flex;flex-direction:column;min-height:100svh;
 }
-main{flex:1 0 auto}
+main{flex:1 0 auto;padding-bottom:var(--s5)}  /* the space the footer used to leave */
 img{display:block;max-width:100%;height:auto}
 ul,ol{list-style:none}
 a{color:inherit;text-decoration:none}
@@ -70,7 +69,7 @@ h1,h2,h3,h4{font-size:inherit;font-weight:inherit;line-height:inherit}
 .skip:focus{top:var(--s2)}
 
 /* links inside running text stay visible; links that are a whole title do not need it */
-.prose a,.r-sub a,.foot-ext a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
+.prose a,.r-sub a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
 .prose a,.r-sub a{text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 .prose a:hover,.r-sub a:hover{text-decoration-color:currentColor}
 
@@ -120,19 +119,7 @@ h3{font-weight:var(--w-body);font-size:var(--fs-sub);line-height:1.4;letter-spac
 .page-top .site-head{position:absolute;top:0;left:0;right:0;color:#fff;-webkit-font-smoothing:antialiased}
 .page-top .logo{visibility:hidden}
 
-/* ---------- 6 footer ---------- */
-.site-foot{margin-top:var(--s5);padding-top:var(--s3);padding-bottom:var(--s3);line-height:1.6;
-  border-top:1px solid var(--fog)}
-.foot-in{row-gap:var(--s3)}
-.foot-id{grid-column:1/5}
-.foot-name{display:inline-block;font-size:var(--fs-sub);line-height:1.5;letter-spacing:-.02em}
-.foot-id p{margin-top:4px}
-.foot-id .foot-name + p{margin-top:var(--s1)}
-.foot-ext{grid-column:5/13}
-.foot-ext li + li{margin-top:4px}
-.foot-h{margin-bottom:var(--s1);font-size:var(--fs-note)}
-.foot-copy{grid-column:1/-1;font-size:var(--fs-note)}
-
+/* ---------- 6 opening ---------- */
 /* subpage opening: trail line, title on column 1, intro on column 5 */
 .page-open{padding-top:var(--s1)}
 .page-open .grid{align-items:baseline}
@@ -217,8 +204,6 @@ h3{font-weight:var(--w-body);font-size:var(--fs-sub);line-height:1.4;letter-spac
   .g-l,.g-r,.page-title,.page-intro{grid-column:1/-1}
   .sec .grid{row-gap:var(--s2)}
   .page-open .grid{row-gap:var(--s1)}
-  .foot-id{grid-column:1/7}
-  .foot-ext{grid-column:7/13}
 }
 
 @media (max-width:767px){
@@ -250,12 +235,6 @@ h3{font-weight:var(--w-body);font-size:var(--fs-sub);line-height:1.4;letter-spac
 
   .head-in{padding-top:8px;padding-bottom:8px}
   .logo{font-size:18px}
-
-  .site-foot{padding-top:var(--s3)}
-  .foot-in{row-gap:var(--s2)}
-  .foot-id,.foot-ext{grid-column:1/-1}
-  .foot-ext li + li{margin-top:0}
-  .foot-ext a{display:inline-block;min-width:44px;padding-block:calc((36px - 1.6em) / 2);vertical-align:top}
 
   .page-open{padding-top:0}
   .page-title{margin-top:4px}

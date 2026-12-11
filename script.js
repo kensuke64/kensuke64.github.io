@@ -1,21 +1,11 @@
 /* =====================================================================
    Shared script. The menu comes from the EOE site's eoe.js.
-   1 last-updated stamp in the footer
-   2 mobile menu
+   mobile menu
    ===================================================================== */
 (function () {
   var doc = document, root = doc.documentElement;
 
-  /* ---------- 1 last-updated stamp ---------- */
-  (function () {
-    var el = doc.getElementById('last-updated');
-    if (!el) return;
-    var d = new Date(doc.lastModified);
-    if (isNaN(d.getTime())) return;
-    el.textContent = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0');
-  })();
-
-  /* ---------- 2 mobile menu: aria-expanded, Esc, closes when focus leaves the header ---------- */
+  /* ---------- mobile menu: aria-expanded, Esc, closes when focus leaves the header ---------- */
   (function () {
     var btn = doc.querySelector('.menu'), nav = doc.getElementById('nav'), head = doc.querySelector('.site-head');
     if (!btn || !nav || !head) return;
