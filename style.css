@@ -17,7 +17,7 @@
   --paper:#FFFFFF;
   --ink:#151A23;
   --fog:#E4E7EB;           /* hairlines */
-  --navy:#10203A;          /* the home hero and the footer */
+  --navy:#10203A;          /* the home hero */
 
   /* space */
   --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:56px;
@@ -51,7 +51,7 @@ body{
   background:var(--paper);color:var(--ink);
   font-family:var(--f-body);font-weight:var(--w-body);font-size:var(--fs-body);line-height:1.65;
   overflow-x:clip;text-wrap:pretty;
-  /* a short page still ends on the footer, with no white strip under it */
+  /* a short page still puts the footer at the bottom of the window */
   display:flex;flex-direction:column;min-height:100svh;
 }
 main{flex:1 0 auto}
@@ -121,8 +121,8 @@ h3{font-weight:var(--w-body);font-size:var(--fs-sub);line-height:1.4;letter-spac
 .page-top .logo{visibility:hidden}
 
 /* ---------- 6 footer ---------- */
-.site-foot{margin-top:var(--s5);padding-top:var(--s4);padding-bottom:var(--s3);line-height:1.6;
-  background:var(--navy);color:#fff;-webkit-font-smoothing:antialiased}
+.site-foot{margin-top:var(--s5);padding-top:var(--s3);padding-bottom:var(--s3);line-height:1.6;
+  border-top:1px solid var(--fog)}
 .foot-in{row-gap:var(--s3)}
 .foot-id{grid-column:1/5}
 .foot-name{display:inline-block;font-size:var(--fs-sub);line-height:1.5;letter-spacing:-.02em}
