@@ -105,11 +105,19 @@
     #1 \vspace{-2pt}
   }
 }
-% One year per item; separate that year's events with \\ so each sits on its own line.
+% One year per item; join that year's events with ; (a long line wraps under the first event).
 \newcommand{\resumeConferencePresentation}[2]{
-  \item\small{
-    \textbf{#1}: \begin{tabular}[t]{@{}l@{}}#2\end{tabular} \vspace{-2pt}
+  \item\small{%
+    \sbox0{\textbf{#1}: }\usebox0%
+    \parbox[t]{\dimexpr\linewidth-\wd0\relax}{\raggedright #2}\vspace{-2pt}%
   }
+}
+% Marks after an event name; \presentationKey explains them under the list.
+\newcommand{\refereed}{\textsuperscript{*}}
+\newcommand{\invited}{\textsuperscript{\dag}}
+\newcommand{\scheduled}{\textsuperscript{\ddag}}
+\newcommand{\presentationKey}{%
+  \item\footnotesize{\refereed Refereed \quad \invited Invited \quad \scheduled Scheduled}%
 }
 
 %-------------------------------------------
@@ -166,8 +174,9 @@
 %-----------Seminar and Conference Presentations (the full list lives on activities.html)-----------
 \section{Seminar and Conference Presentations}
     \resumeSubHeadingListStart
-      \resumeConferencePresentation{2027}{Colloquium on Personnel Economics (Tokyo, Japan), scheduled}
-      \resumeConferencePresentation{2026}{Asian and Australasian Society of Labour Economics Conference (Beijing, China) \\ Personnel Economics Workshop (Tokyo, Japan)}
+      \resumeConferencePresentation{2027}{Colloquium on Personnel Economics\refereed\scheduled{} (Tokyo, Japan)}
+      \resumeConferencePresentation{2026}{Asian and Australasian Society of Labour Economics Conference\refereed{} (Beijing, China); Personnel Economics Workshop (Tokyo, Japan)}
+      \presentationKey
     \resumeSubHeadingListEnd
 
 %-----------RESEARCH EXPERIENCE-----------
