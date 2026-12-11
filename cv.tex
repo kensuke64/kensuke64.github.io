@@ -105,9 +105,10 @@
     #1 \vspace{-2pt}
   }
 }
+% One year per item; separate that year's events with \\ so each sits on its own line.
 \newcommand{\resumeConferencePresentation}[2]{
   \item\small{
-    \textbf{#1}: #2 \vspace{-2pt}
+    \textbf{#1}: \begin{tabular}[t]{@{}l@{}}#2\end{tabular} \vspace{-2pt}
   }
 }
 
@@ -165,8 +166,8 @@
 %-----------Seminar and Conference Presentations (the full list lives on activities.html)-----------
 \section{Seminar and Conference Presentations}
     \resumeSubHeadingListStart
-      \resumeConferencePresentation{2027}{COPE (scheduled)}
-      \resumeConferencePresentation{2026}{AASLE, PEW}
+      \resumeConferencePresentation{2027}{Colloquium on Personnel Economics (Tokyo, Japan), scheduled}
+      \resumeConferencePresentation{2026}{Asian and Australasian Society of Labour Economics Conference (Beijing, China) \\ Personnel Economics Workshop (Tokyo, Japan)}
     \resumeSubHeadingListEnd
 
 %-----------RESEARCH EXPERIENCE-----------
