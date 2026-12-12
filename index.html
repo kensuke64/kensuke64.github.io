@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500&text=%E2%86%97&display=swap">
-<link rel="stylesheet" href="style.css?v=20261211b">
+<link rel="stylesheet" href="style.css?v=20261213">
 <!-- head:end -->
 </head>
 <body class="page-top">
@@ -71,6 +71,15 @@
     </div>
   </section>
 
+  <section class="sec wrap" aria-labelledby="contact-h">
+    <div class="grid">
+      <h2 class="g-l" id="contact-h">Contact</h2>
+      <div class="g-r prose">
+        <p><a href="mailto:sawada19171206@moegi.waseda.jp">sawada19171206@moegi.waseda.jp</a></p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <script>
@@ -86,9 +95,11 @@
 
         var upcoming = items
           .map(function (el) {
-            return { date: new Date(el.getAttribute('data-date') + 'T00:00:00'), el: el };
+            var start = el.getAttribute('data-date');
+            /* A talk of several days stays "next" until its last day (data-end) is over. */
+            return { date: new Date(start + 'T00:00:00'), end: new Date((el.getAttribute('data-end') || start) + 'T00:00:00'), el: el };
           })
-          .filter(function (u) { return !isNaN(u.date.getTime()) && u.date >= today; })
+          .filter(function (u) { return !isNaN(u.end.getTime()) && u.end >= today; })
           .sort(function (a, b) { return a.date - b.date; });
 
         if (!upcoming.length) return;

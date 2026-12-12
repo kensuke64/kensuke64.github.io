@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500&text=%E2%86%97&display=swap">
-<link rel="stylesheet" href="style.css?v=20261211b">
+<link rel="stylesheet" href="style.css?v=20261213">
 <!-- head:end -->
 </head>
 <body>
@@ -57,17 +57,17 @@
           <h3 class="r-t"><a href="https://sites.google.com/view/peworkshop/home?authuser=0" target="_blank" rel="noopener">Personnel Economics Workshop<span class="ext" aria-hidden="true">↗</span></a></h3>
           <p class="r-sub">Ranking Japanese Firms Using Revealed Preference</p>
         </li>
-        <li class="event" data-date="2026-08-26" data-tag="talk">
+        <li class="event" data-date="2026-08-26" data-end="2026-08-28" data-tag="talk">
           <p class="r-meta"><span>August 26&ndash;28, 2026</span><span>University of Tokyo, Tokyo, Japan, and online</span></p>
           <h3 class="r-t"><a href="https://sites.google.com/site/ctwcamp/program-2026?authuser=0" target="_blank" rel="noopener">CTW Summer Camp 2026<span class="ext" aria-hidden="true">↗</span></a></h3>
           <p class="r-sub">Promotion Hierarchies: When Does Bosses&rsquo; Information Matter?</p>
         </li>
-        <li class="event" data-date="2026-12-10" data-tag="talk">
+        <li class="event" data-date="2026-12-10" data-end="2026-12-12" data-tag="talk">
           <p class="r-meta"><span>December 10&ndash;12, 2026</span><span>Peking University, Beijing, China</span></p>
           <h3 class="r-t"><a href="https://www.aasle.org/beijing2026-conference-info" target="_blank" rel="noopener">AASLE Conference 2026<span class="ext" aria-hidden="true">↗</span></a></h3>
           <p class="r-sub">Ranking Japanese Firms Using Revealed Preference</p>
         </li>
-        <li class="event" data-date="2027-03-18" data-tag="talk">
+        <li class="event" data-date="2027-03-18" data-end="2027-03-19" data-tag="talk">
           <p class="r-meta"><span>March 18&ndash;19, 2027</span><span>Waseda University, Tokyo, Japan</span></p>
           <h3 class="r-t"><a href="https://personneleconomics.eu/cope2027/" target="_blank" rel="noopener">Colloquium on Personnel Economics (COPE 2027)<span class="ext" aria-hidden="true">↗</span></a></h3>
           <p class="r-sub">Promotion Hierarchies: When Does Bosses&rsquo; Information Matter?</p>
@@ -119,7 +119,9 @@
     items.forEach(function (item) {
       var dateStr = item.getAttribute('data-date');
       var date = new Date(dateStr + 'T00:00:00');
-      (date >= today ? upcoming : past).push({ date: date, el: item });
+      /* An event stays upcoming until its last day is over (data-end, for events of several days). */
+      var end = new Date((item.getAttribute('data-end') || dateStr) + 'T00:00:00');
+      (end >= today ? upcoming : past).push({ date: date, el: item });
     });
 
     upcoming.sort(function (a, b) { return a.date - b.date; });

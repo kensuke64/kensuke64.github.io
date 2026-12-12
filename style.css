@@ -137,6 +137,8 @@ h3{font-weight:var(--w-body);font-size:var(--fs-sub);line-height:1.4;letter-spac
 /* logos carry their own transparency: no plane behind them, and the box takes the logo's height */
 .ph.is-logo{aspect-ratio:auto;background:none}
 .ph.is-logo img{height:auto;object-fit:contain}
+/* A wordmark that runs edge to edge in heavy letters reads larger than a logo with a mark and small text: narrow it to match. */
+.ph.is-logo img.is-wordmark{width:73%}
 .cap{margin-top:var(--s1);font-size:var(--fs-note);line-height:1.6}
 
 /* ---------- 8 rows, folds ---------- */
