@@ -17,7 +17,7 @@
   --paper:#FFFFFF;
   --ink:#151A23;
   --fog:#E4E7EB;           /* hairlines */
-  --navy:#10203A;          /* the home hero */
+  --rule:#B4BAC3;          /* the line under the home hero: a step darker than the hairlines */
 
   /* space */
   --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:56px;
@@ -114,9 +114,9 @@ h3{font-weight:var(--w-body);font-size:var(--fs-sub);line-height:1.4;letter-spac
 .nav-main a[aria-current="page"]:hover{text-decoration:none}
 .menu{display:none}
 
-/* home: the header sits on the navy hero, in white; the hero already carries the name.
+/* home: the header sits over the hero; the hero already carries the name.
    The wordmark is hidden, not removed, so the bar keeps its height and the nav does not jump between pages. */
-.page-top .site-head{position:absolute;top:0;left:0;right:0;color:#fff;-webkit-font-smoothing:antialiased}
+.page-top .site-head{position:absolute;top:0;left:0;right:0}
 .page-top .logo{visibility:hidden}
 
 /* ---------- 6 opening ---------- */
@@ -188,9 +188,10 @@ h3{font-weight:var(--w-body);font-size:var(--fs-sub);line-height:1.4;letter-spac
 .abstract p{margin-top:4px;line-height:1.65}
 .links{display:flex;flex-wrap:wrap;gap:0 var(--s3);margin-top:2px}
 
-/* home hero: a navy plane, white type, the portrait at the right */
-.hero{padding-top:88px;padding-bottom:var(--s3);background:var(--navy);color:#fff;-webkit-font-smoothing:antialiased}
+/* home hero: on the paper like every other page, the portrait at the right, a line under it */
+.hero{padding-top:88px}
 .hero-in{align-items:end;row-gap:var(--s3)}
+.hero-in::after{content:"";grid-column:1/-1;border-top:1px solid var(--rule)}
 .hero-text{grid-column:1/10}
 .hero-aff{margin-top:var(--s2);font-size:var(--fs-sub);line-height:1.5;letter-spacing:-.02em}
 .portrait{grid-column:10/13;justify-self:end}
