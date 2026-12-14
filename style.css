@@ -47,6 +47,8 @@
 *{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--paper);color:var(--ink)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* room for the scrollbar on short pages too, so the nav does not jump between pages */
+@media (min-width:768px){html{scrollbar-gutter:stable}}
 body{
   background:var(--paper);color:var(--ink);
   font-family:var(--f-body);font-weight:var(--w-body);font-size:var(--fs-body);line-height:1.65;
