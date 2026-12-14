@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kensuke Sawada / Teaching</title>
 <meta name="description" content="Teaching — Kensuke Sawada.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kensuke Sawada">
+<meta property="og:title" content="Kensuke Sawada / Teaching">
+<meta property="og:description" content="Kensuke Sawada — Master's student in Economics, Waseda University.">
+<meta property="og:url" content="https://kensuke64.github.io/teaching.html">
+<meta property="og:image" content="https://kensuke64.github.io/images/photo@2x.jpg">
+<meta property="og:image:alt" content="Kensuke Sawada">
+<meta name="twitter:card" content="summary">
 <!-- head:start -->
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -51,12 +59,12 @@
     <div class="grid">
       <h2 class="g-l" id="current-h">Current and Upcoming</h2>
       <ol class="g-r rows">
-        <li>
+        <li data-end="2027-01">
           <h3 class="r-t">Pre-seminar on Economics</h3>
           <p class="r-sub">Teaching Assistant for Prof. Hideo Owan, Waseda University. November 2026&ndash;January 2027.<br>Undergraduate seminar in organizational economics, focusing on the effects of AI on work.</p>
           <p class="links"><a class="more" href="https://www.wsl.waseda.jp/syllabus/JAA104.php?pKey=110200P898012026110200P89811&amp;pLng=en" target="_blank" rel="noopener">Syllabus<span class="ext" aria-hidden="true">↗</span></a></p>
         </li>
-        <li>
+        <li data-end="2027-01">
           <h3 class="r-t">Personnel Economics</h3>
           <p class="r-sub">Teaching Assistant for Prof. Hideo Owan, Waseda University. October 2026&ndash;January 2027.<br>Undergraduate lecture course on human capital, incentives, promotion, and organizational design.</p>
           <p class="links"><a class="more" href="https://www.wsl.waseda.jp/syllabus/JAA104.php?pKey=11020045J001202611020045J011&amp;pLng=en" target="_blank" rel="noopener">Syllabus<span class="ext" aria-hidden="true">↗</span></a></p>
@@ -75,12 +83,12 @@
       <summary><h2>Past Teaching</h2></summary>
       <div class="grid fold-body">
         <ol class="g-r rows">
-          <li>
+          <li data-end="2023-07">
             <h3 class="r-t">Regression Analysis for Social Sciences I</h3>
             <p class="r-sub">Teaching Assistant for Prof. Yoichi Arai, Waseda University. April&ndash;July 2023.<br>Undergraduate econometrics, based on Wooldridge&rsquo;s <em>Introductory Econometrics</em>.</p>
             <p class="links"><a class="more" href="https://www.wsl.waseda.jp/syllabus/JAA104.php?pKey=18G000020201202318G000020218&amp;pLng=en" target="_blank" rel="noopener">Syllabus<span class="ext" aria-hidden="true">↗</span></a></p>
           </li>
-          <li>
+          <li data-end="2023-07">
             <h3 class="r-t">Regression Analysis for Social Sciences II</h3>
             <p class="r-sub">Teaching Assistant for Prof. Yoichi Arai, Waseda University. April&ndash;July 2023.<br>Undergraduate econometrics, based on Wooldridge&rsquo;s <em>Introductory Econometrics</em>.</p>
             <p class="links"><a class="more" href="https://www.wsl.waseda.jp/syllabus/JAA104.php?pKey=18G000020301202318G000020318&amp;pLng=en" target="_blank" rel="noopener">Syllabus<span class="ext" aria-hidden="true">↗</span></a></p>
@@ -92,6 +100,28 @@
 
 </main>
 
+<script>
+  /* A course moves from Current and Upcoming to the top of Past Teaching once its last month (data-end, yyyy-mm) is over.
+     A course without data-end, such as one that runs to the present, stays where it is. */
+  (function () {
+    var current = document.querySelector('[aria-labelledby="current-h"] ol');
+    var past = document.querySelector('.fold ol');
+    if (!current || !past) return;
+    var now = new Date();
+    var month = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
+    var done = Array.from(current.children).filter(function (li) {
+      var end = li.getAttribute('data-end');
+      return end && end < month;
+    });
+    /* the latest first; courses that end in the same month keep their order */
+    done.sort(function (a, b) {
+      var x = a.getAttribute('data-end'), y = b.getAttribute('data-end');
+      return x === y ? 0 : (x < y ? 1 : -1);
+    });
+    for (var i = done.length - 1; i >= 0; i--) past.insertBefore(done[i], past.firstChild);
+    if (!current.children.length) current.closest('section').hidden = true;
+  })();
+</script>
 <script src="script.js?v=20261211"></script>
 </body>
 </html>
