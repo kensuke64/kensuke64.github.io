@@ -100,24 +100,19 @@
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+% -6pt (not the template's -2pt) spaces these items like the \resumeSubSubheading rows.
 \newcommand{\resumePublication}[1]{
   \item\small{
-    #1 \vspace{-2pt}
+    #1 \vspace{-6pt}
   }
 }
-% One year per item; join that year's events with ; (a long line wraps under the first event).
+% One year per item, the year plain in a left column; join that year's events with ;
+% (a long line wraps under the first event). Write a future talk as "(scheduled)".
 \newcommand{\resumeConferencePresentation}[2]{
   \item\small{%
-    \sbox0{\textbf{#1}: }\usebox0%
-    \parbox[t]{\dimexpr\linewidth-\wd0\relax}{\raggedright #2}\vspace{-2pt}%
+    \makebox[3em][l]{#1}%
+    \parbox[t]{\dimexpr\linewidth-3em\relax}{\raggedright #2}\vspace{-6pt}%
   }
-}
-% Marks after an event name; \presentationKey explains them under the list.
-\newcommand{\refereed}{\textsuperscript{*}}
-\newcommand{\invited}{\textsuperscript{\dag}}
-\newcommand{\scheduled}{\textsuperscript{\ddag}}
-\newcommand{\presentationKey}{%
-  \item\footnotesize{\refereed Refereed \quad \invited Invited \quad \scheduled Scheduled}%
 }
 
 %-------------------------------------------
@@ -132,7 +127,8 @@
 \end{center}
 
 \begin{center}
-\href{mailto:sawada19171206@moegi.waseda.jp}{\underline{sawada19171206@moegi.waseda.jp}}
+\href{mailto:sawada19171206@moegi.waseda.jp}{\underline{sawada19171206@moegi.waseda.jp}} $|$
+\href{https://kensuke64.github.io}{\underline{kensuke64.github.io}}
 \end{center}
 
 %-----------EDUCATION-----------
@@ -142,6 +138,8 @@
       {\textbf{Waseda University}}{Tokyo, Japan}
       {Master of Arts in Economics}{Sep. 2025 -- Present}
     \resumeSubSubheading
+      {\hspace{1em}Advisor: Prof.\ Hideo Owan}{}
+    \resumeSubSubheading
       {Bachelor of Arts in Social Sciences}{Apr. 2021 -- Sep. 2025}
     \resumeSubSubheading
       {\hspace{1em}Exchange at University of North Carolina at Chapel Hill}{}
@@ -149,8 +147,9 @@
 
 %-----------RESEARCH INTERESTS-----------
 \section{Research Interests}
-    \hspace{7pt}
-    Personnel Economics, Organizational Economics, Labor Economics
+    \resumeSubHeadingListStart
+      \resumePublication{Personnel Economics, Organizational Economics, Labor Economics}
+    \resumeSubHeadingListEnd
 
 %-----------Publications-----------
 % \section{Publications}
@@ -174,9 +173,8 @@
 %-----------Seminar and Conference Presentations (the full list lives on activities.html)-----------
 \section{Seminar and Conference Presentations}
     \resumeSubHeadingListStart
-      \resumeConferencePresentation{2027}{Colloquium on Personnel Economics\refereed\scheduled{} (Tokyo, Japan)}
-      \resumeConferencePresentation{2026}{Asian and Australasian Society of Labour Economics Conference\refereed{} (Beijing, China); Personnel Economics Workshop (Tokyo, Japan)}
-      \presentationKey
+      \resumeConferencePresentation{2027}{Colloquium on Personnel Economics, Tokyo (scheduled)}
+      \resumeConferencePresentation{2026}{AASLE Conference, Beijing; CTW Summer Camp, Tokyo; Personnel Economics Workshop, Tokyo}
     \resumeSubHeadingListEnd
 
 %-----------RESEARCH EXPERIENCE-----------
@@ -212,6 +210,8 @@
     \resumeSubHeadingListStart
     \resumeSubheading
       {\textbf{Teaching Assistant}, Waseda University}{}
+      {Pre-seminar on Economics}{Nov. 2026 -- Jan. 2027}
+    \resumeSubSubheading
       {Personnel Economics}{Oct. 2026 -- Jan. 2027}
     \resumeSubSubheading
       {Introduction to HR Data Analytics with R and Python}{Apr. 2024 -- Present}
